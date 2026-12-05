@@ -36,8 +36,6 @@
         opacity: 0.55;
         pointer-events: none;
       }
-
-      /* ── Brilliant Arcade Welcome Banner for Didi & Miro (Zero JS) ── */
       #welcomeBanner {
         position: fixed;
         top: 16px;
@@ -57,8 +55,6 @@
         white-space: nowrap;
         overflow: hidden;
       }
-
-      /* Subtle light sweep across the banner */
       #welcomeBanner::after {
         content: "";
         position: absolute;
@@ -75,12 +71,10 @@
         transform: skewX(-25deg);
         animation: bannerSweep 4s ease-in-out infinite;
       }
-
       @keyframes bannerSweep {
         0%, 60% { left: -100%; }
         100%    { left: 160%; }
       }
-
       .banner-welcome {
         font: 800 13px/1 "Segoe UI", system-ui, sans-serif;
         color: #ffffff;
@@ -89,7 +83,6 @@
         text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
         margin-bottom: 6px;
       }
-
       .banner-names {
         font: 900 32px/1.1 "Segoe UI", Impact, system-ui, sans-serif;
         letter-spacing: 0.12em;
@@ -99,8 +92,6 @@
         justify-content: center;
         gap: 14px;
       }
-
-      /* DIDI: Brilliant Electric Cyan Glow */
       .name-didi {
         color: #ffffff;
         text-shadow:
@@ -109,8 +100,6 @@
           0 0 28px #00e5ff,
           0 0 48px #0099ff;
       }
-
-      /* Ampersand: Neon Emerald Spark */
       .name-amp {
         font-size: 24px;
         color: #00ff41;
@@ -118,8 +107,6 @@
           0 0 8px #00ff41,
           0 0 20px #00ff41;
       }
-
-      /* MIRO: Brilliant Golden-Solar Glow */
       .name-miro {
         color: #ffffff;
         text-shadow:
@@ -128,7 +115,6 @@
           0 0 28px #ffaa00,
           0 0 48px #ff6600;
       }
-
       .banner-sub {
         margin-top: 7px;
         font: bold 11px/1 'Lucida Console', monospace;
@@ -136,14 +122,13 @@
         letter-spacing: 0.18em;
         text-shadow: 0 0 8px #00ff41;
       }
-
       #console {
         position: relative;
         z-index: 2;
         width: 100%;
         height: 100%;
         margin: 0;
-        padding: 115px 20px 55px; /* extra bottom padding so console never overlaps footer */
+        padding: 115px 20px 55px;
         font-size: 12px;
         overflow: auto;
         box-sizing: border-box;
@@ -151,8 +136,6 @@
         background-color: rgba(19, 20, 22, 0.78);
         color: #c1c2c5;
       }
-
-      /* ── Bottom Signature Footer ────────────────────────────────── */
       .footer-credit {
         position: fixed;
         bottom: 12px;
@@ -171,71 +154,18 @@
         white-space: nowrap;
         pointer-events: none;
       }
-
       .footer-credit span {
         color: #ffffff;
         text-shadow: 0 0 8px #00e5ff, 0 0 16px #00e5ff;
       }
-      #pwOverlay {
-  position: fixed;
-  top: 0; right: 0; bottom: 0; left: 0;
-  z-index: 999;
-  background: rgba(0, 4, 8, 0.8);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  text-align: center;
-}
-#pwOverlay.hidden { display: none; }
-.pw-logo {
-  width: 140px; height: 140px;
-  object-fit: cover; border-radius: 50%;
-  border: 2px solid #00e5ff;
-  box-shadow: 0 0 20px #00e5ff;
-}
-.pw-title {
-  margin: 0;
-  font: 900 28px/1.1 "Segoe UI", sans-serif;
-  color: #00e5ff;
-  letter-spacing: 0.14em;
-  text-shadow: 0 0 12px #00e5ff;
-}
-#pwInput {
-  width: 240px; padding: 10px;
-  background: #000; border: 1.5px solid #00e5ff;
-  color: #00e5ff; font: 16px Consolas, monospace;
-  text-align: center; outline: none;
-}
-#pwBtn {
-  padding: 10px 30px; background: transparent;
-  border: 1.5px solid #00e5ff; color: #00e5ff;
-  font: bold 13px "Segoe UI", sans-serif;
-  letter-spacing: 0.15em; cursor: pointer;
-}
-#pwError {
-  color: #ff5555; font: bold 12px Consolas, monospace;
-  min-height: 14px;
-}
-
     </style>
     <script src="src/main.js" defer></script>
     <title>Welcome to SCORPION HACK ALL IN 1</title>
   </head>
   <body>
     <canvas id="matrix"></canvas>
-    <div id="pwOverlay">
-  <img class="pw-logo" src="logo_scorp.png" alt="Logo" />
-  <h1 class="pw-title">SCORPION HACK ALL IN 1</h1>
-  <input id="pwInput" type="password" placeholder="ENTER CODE" autocomplete="off" />
-  <button id="pwBtn">CONFIRM</button>
-  <span id="pwError"></span>
-</div>
-
     <img class="meme" src="logo_scorp.png" alt="Scorpion Host Logo" />
 
-    <!-- Hero Welcome Banner for Didi & Miro -->
     <div id="welcomeBanner">
       <div class="banner-welcome">★ WELCOME ★</div>
       <div class="banner-names">
@@ -248,7 +178,6 @@
 
     <pre id="console"></pre>
 
-    <!-- Bottom Credit -->
     <div class="footer-credit">
       Designed and Compiled By <span>Ahmed Essam</span>
     </div>
@@ -268,7 +197,7 @@
         var chars = "01SCORPIONHACK#$%&*@";
         var fontSize = 14;
         var columns = Math.floor(canvas.width / fontSize);
-        var drops = [];
+        var drops = new Array(columns);
         for (var x = 0; x < columns; x++) drops[x] = 1;
 
         function draw() {
@@ -279,7 +208,7 @@
           ctx.font = fontSize + "px 'Lucida Console', monospace";
 
           for (var i = 0; i < drops.length; i++) {
-            var text = chars[Math.floor(Math.random() * chars.length)];
+            var text = chars.charAt(Math.floor(Math.random() * chars.length));
             ctx.fillText(text, i * fontSize, drops[i] * fontSize);
 
             if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
@@ -291,45 +220,5 @@
         setInterval(draw, 80);
       })();
     </script>
-    <script>
-(function () {
-  var PASS_HASH = 2138144283;
-  var overlay = document.getElementById("pwOverlay");
-  var input = document.getElementById("pwInput");
-  var btn = document.getElementById("pwBtn");
-  var err = document.getElementById("pwError");
-
-  function hashCode(s) {
-    var h = 0;
-    for (var i = 0; i < s.length; i++) {
-      h = ((h << 5) - h) + s.charCodeAt(i);
-      h |= 0;
-    }
-    return h;
-  }
-
-  if (localStorage.getItem("scorp_auth") === "2138144283") {
-    overlay.classList.add("hidden");
-  } else {
-    input.focus();
-  }
-
-  function unlock() {
-    if (hashCode(input.value) !== PASS_HASH) {
-      err.textContent = "INVALID CODE";
-      input.value = "";
-      return;
-    }
-    localStorage.setItem("scorp_auth", "2138144283");
-    overlay.classList.add("hidden");
-  }
-
-  btn.addEventListener("click", unlock);
-  input.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" || e.keyCode === 13) unlock();
-  });
-})();
-</script>
-
   </body>
 </html>
