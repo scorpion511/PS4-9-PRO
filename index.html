@@ -6,24 +6,206 @@
       body {
         height: 100%;
         margin: 0;
+        background-color: #000;
       }
+      #matrix {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .meme {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid #00e5ff;
+        box-shadow: 0 0 15px #00e5ff,
+                    0 0 30px #00e5ff,
+                    inset 0 0 15px #00e5ff;
+        opacity: 0.45;
+        pointer-events: none;
+      }
+
+      /* ── Brilliant Arcade Welcome Banner for Didi & Miro (Zero JS) ── */
+      #welcomeBanner {
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        padding: 14px 38px;
+        background: linear-gradient(135deg, rgba(0, 18, 28, 0.92), rgba(14, 10, 28, 0.92));
+        border: 2px solid #00e5ff;
+        border-radius: 14px;
+        box-shadow:
+          0 0 20px rgba(0, 229, 255, 0.55),
+          0 0 45px rgba(255, 215, 0, 0.25),
+          inset 0 0 16px rgba(0, 229, 255, 0.25);
+        text-align: center;
+        pointer-events: none;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      /* Subtle light sweep across the banner */
+      #welcomeBanner::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.16),
+          transparent
+        );
+        transform: skewX(-25deg);
+        animation: bannerSweep 4s ease-in-out infinite;
+      }
+
+      @keyframes bannerSweep {
+        0%, 60% { left: -100%; }
+        100%    { left: 160%; }
+      }
+
+      .banner-welcome {
+        font: 800 13px/1 "Segoe UI", system-ui, sans-serif;
+        color: #ffffff;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+        margin-bottom: 6px;
+      }
+
+      .banner-names {
+        font: 900 32px/1.1 "Segoe UI", Impact, system-ui, sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      /* DIDI: Brilliant Electric Cyan Glow */
+      .name-didi {
+        color: #ffffff;
+        text-shadow:
+          0 0 6px #ffffff,
+          0 0 14px #00e5ff,
+          0 0 28px #00e5ff,
+          0 0 48px #0099ff;
+      }
+
+      /* Ampersand: Neon Emerald Spark */
+      .name-amp {
+        font-size: 24px;
+        color: #00ff41;
+        text-shadow:
+          0 0 8px #00ff41,
+          0 0 20px #00ff41;
+      }
+
+      /* MIRO: Brilliant Golden-Solar Glow */
+      .name-miro {
+        color: #ffffff;
+        text-shadow:
+          0 0 6px #ffffff,
+          0 0 14px #ffd700,
+          0 0 28px #ffaa00,
+          0 0 48px #ff6600;
+      }
+
+      .banner-sub {
+        margin-top: 7px;
+        font: bold 11px/1 'Lucida Console', monospace;
+        color: #00ff41;
+        letter-spacing: 0.18em;
+        text-shadow: 0 0 8px #00ff41;
+      }
+
       #console {
+        position: relative;
+        z-index: 2;
         width: 100%;
         height: 100%;
         margin: 0;
-        padding: 20px;
+        padding: 115px 20px 20px; /* gives plenty of room below the hero banner */
         font-size: 12px;
         overflow: auto;
         box-sizing: border-box;
         font-family: 'Lucida Console', 'Courier New', 'Menlo';
-        background-color: #131416;
+        background-color: rgba(19, 20, 22, 0.78);
         color: #c1c2c5;
       }
     </style>
     <script src="src/main.js" defer></script>
-    <title>wobkot</title>
+    <title>Welcome to SCORPION HACK ALL IN 1</title>
   </head>
   <body>
+    <canvas id="matrix"></canvas>
+    <img class="meme" src="logo_scorp.png" alt="Scorpion Host Logo" />
+
+    <!-- Hero Welcome Banner for Didi & Miro -->
+    <div id="welcomeBanner">
+      <div class="banner-welcome">★ WELCOME ★</div>
+      <div class="banner-names">
+        <span class="name-didi">DIDI</span>
+        <span class="name-amp">&amp;</span>
+        <span class="name-miro">MIRO</span>
+      </div>
+      <div class="banner-sub">&gt;&gt; PLAYER 1 &amp; PLAYER 2 READY — HAVE FUN! &lt;&lt;</div>
+    </div>
+
     <pre id="console"></pre>
+
+    <script>
+      (function () {
+        var canvas = document.getElementById("matrix");
+        var ctx = canvas.getContext("2d");
+
+        function resize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        var chars = "01SCORPIONHACK#$%&*@";
+        var fontSize = 14;
+        var columns = Math.floor(canvas.width / fontSize);
+        var drops = [];
+        for (var x = 0; x < columns; x++) drops[x] = 1;
+
+        function draw() {
+          ctx.fillStyle = "rgba(0, 0, 0, 0.06)";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.fillStyle = "#00e5ff";
+          ctx.font = fontSize + "px 'Lucida Console', monospace";
+
+          for (var i = 0; i < drops.length; i++) {
+            var text = chars[Math.floor(Math.random() * chars.length)];
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+              drops[i] = 0;
+            }
+            drops[i]++;
+          }
+        }
+        setInterval(draw, 80);
+      })();
+    </script>
   </body>
 </html>
