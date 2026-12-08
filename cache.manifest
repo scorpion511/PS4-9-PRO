@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# SCORPION HACK ALL IN 1 - PS4 Offline Cache v1.0
+# SCORPION HACK ALL IN 1 - PS4 Offline Cache v1.1
 
 CACHE:
 index.html
@@ -11,6 +11,8 @@ src/misc.js
 src/thread.js
 src/userland.js
 src/worker.js
+src/ps4/afterglow.js
+src/ps4/impl.js
 src/ps4/payload.bin
 
 NETWORK:
